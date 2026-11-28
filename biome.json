@@ -13,7 +13,8 @@
       "!CHANGELOG.md",
       "!examples/out",
       "!.release-please-manifest.json",
-      "!src/page/template.html"
+      "!src/page/template.html",
+      "!**/*.md"
     ]
   },
   "formatter": {
@@ -42,9 +43,7 @@
   },
   "overrides": [
     {
-      "includes": [
-        "src/page/**"
-      ],
+      "includes": ["src/page/**"],
       "linter": {
         "rules": {
           "complexity": {
@@ -57,9 +56,7 @@
       }
     },
     {
-      "includes": [
-        "test/**"
-      ],
+      "includes": ["test/**"],
       "linter": {
         "rules": {
           "suspicious": {
