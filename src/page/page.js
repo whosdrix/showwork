@@ -1028,6 +1028,37 @@
 
   addEventListener('hashchange', () => jumpTo(location.hash, false))
 
+  // Margin notes sit beside their step. When two noted steps are close
+  // together, push the later note down so it starts below the one above.
+  const NOTE_GAP = 20
+  let notesQueued = false
+  function layoutNotes() {
+    notesQueued = false
+    let floor = Number.NEGATIVE_INFINITY
+    for (const note of transcript.querySelectorAll(':scope > .step > .note')) {
+      note.style.removeProperty('--note-shift')
+      note.classList.remove('nudged')
+      if (note.parentElement.hidden || getComputedStyle(note).position !== 'absolute') continue
+      const rect = note.getBoundingClientRect()
+      const shift = Math.max(0, Math.ceil(floor - rect.top))
+      if (shift > 0) {
+        note.style.setProperty('--note-shift', `${shift}px`)
+        note.classList.add('nudged')
+      }
+      floor = rect.bottom + shift + NOTE_GAP
+    }
+  }
+  function queueNotes() {
+    if (notesQueued) return
+    notesQueued = true
+    requestAnimationFrame(layoutNotes)
+  }
+  if (transcript.querySelector('.note')) {
+    new ResizeObserver(queueNotes).observe(transcript)
+    addEventListener('resize', queueNotes)
+    document.fonts?.ready.then(queueNotes)
+  }
+
   setMode('read')
   setCursor(0)
   if (location.hash) requestAnimationFrame(() => jumpTo(location.hash, false))

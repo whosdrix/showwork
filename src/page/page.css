@@ -260,6 +260,7 @@ summary::-webkit-details-marker {
   min-height: 32px;
   font: 12.5px / 1.4 var(--mono);
   color: var(--ink-2);
+  font-variant-ligatures: none;
 }
 
 .crumbs {
@@ -326,6 +327,7 @@ summary::-webkit-details-marker {
 
 .byline .mono {
   font: 12.5px / 1.75 var(--mono);
+  font-variant-ligatures: none;
 }
 
 .byline span + span::before {
@@ -376,6 +378,7 @@ summary::-webkit-details-marker {
   font: 11.5px / 1.5 var(--mono);
   color: var(--ink-2);
   white-space: nowrap;
+  font-variant-ligatures: none;
 }
 
 .plus {
@@ -434,6 +437,7 @@ summary::-webkit-details-marker {
   gap: 7px;
   font: 12px / 1.5 var(--mono);
   color: var(--ink-3);
+  font-variant-ligatures: none;
 }
 
 .removed p {
@@ -456,6 +460,7 @@ summary::-webkit-details-marker {
   white-space: nowrap;
   vertical-align: 0.06em;
   cursor: default;
+  font-variant-ligatures: none;
 }
 
 /* Sidebar */
@@ -491,6 +496,7 @@ summary::-webkit-details-marker {
 .side-files > summary .n {
   font: 11.5px / 1.4 var(--mono);
   letter-spacing: 0;
+  font-variant-ligatures: none;
 }
 
 .side-files > summary .chev {
@@ -514,6 +520,7 @@ summary::-webkit-details-marker {
   font: 11.5px / 1.5 var(--mono);
   color: var(--ink-3);
   overflow-wrap: anywhere;
+  font-variant-ligatures: none;
 }
 
 .tree a {
@@ -524,6 +531,7 @@ summary::-webkit-details-marker {
   border-radius: 6px;
   text-decoration: none;
   font: 12.5px / 1.5 var(--mono);
+  font-variant-ligatures: none;
 }
 
 .tree a:hover {
@@ -614,6 +622,7 @@ summary::-webkit-details-marker {
     width: 1.4em;
     font: 11.5px / 1.65 var(--mono);
     color: var(--ink-3);
+    font-variant-ligatures: none;
   }
   .outline a span {
     display: -webkit-box;
@@ -776,6 +785,7 @@ summary::-webkit-details-marker {
   font: 11.5px / 1.6 var(--mono);
   letter-spacing: 0;
   color: var(--ink-3);
+  font-variant-ligatures: none;
 }
 
 .prompt .prose {
@@ -869,6 +879,7 @@ summary::-webkit-details-marker {
   box-shadow: inset 0 0 0 1px var(--line);
   font: 0.86em var(--mono);
   overflow-wrap: anywhere;
+  font-variant-ligatures: none;
 }
 
 .prose blockquote {
@@ -935,6 +946,7 @@ pre {
   font: 10.5px / 1.5 var(--mono);
   color: var(--ink-3);
   pointer-events: none;
+  font-variant-ligatures: none;
 }
 
 .typing .w,
@@ -1002,6 +1014,7 @@ pre {
   border-radius: 7px;
   color: var(--ink-2);
   font: 12.5px / 1.5 var(--mono);
+  font-variant-ligatures: none;
 }
 
 .row:hover {
@@ -1076,6 +1089,7 @@ details[open] > .row .chev {
   color: var(--err);
   background: var(--err-soft);
   font-family: var(--mono);
+  font-variant-ligatures: none;
 }
 
 .panel {
@@ -1175,6 +1189,7 @@ details[open] > .row .chev {
   scrollbar-width: thin;
   font: 12.5px / 20px var(--mono);
   color: var(--sw-foreground);
+  font-variant-ligatures: none;
 }
 
 .lines-in {
@@ -1331,6 +1346,7 @@ details[open] > .row .chev {
   font: 11px / 1.9 var(--mono);
   color: var(--accent);
   white-space: nowrap;
+  font-variant-ligatures: none;
 }
 
 /* Subagent */
@@ -1358,6 +1374,7 @@ details[open] > .row .chev {
   margin-top: 30px;
   color: var(--ink-3);
   font: 11.5px / 1.6 var(--mono);
+  font-variant-ligatures: none;
 }
 
 .event::after,
@@ -1404,7 +1421,7 @@ details[open] > .row .chev {
 @media (min-width: 1220px) {
   :root:not([data-embed], [data-record]) .transcript > .step > .note {
     position: absolute;
-    top: 0;
+    top: var(--note-shift, 0px);
     left: calc(100% + 36px);
     width: 196px;
     margin: 0;
@@ -1420,6 +1437,9 @@ details[open] > .row .chev {
     width: 36px;
     border-top: 1px dashed var(--note);
     opacity: 0.55;
+  }
+  :root:not([data-embed], [data-record]) .transcript > .step > .note.nudged::before {
+    display: none;
   }
   :root:not([data-embed], [data-record]) .transcript > .step > .note .prose {
     font-size: 14.5px;
@@ -1448,6 +1468,7 @@ details[open] > .row .chev {
 .foot .v {
   margin-left: 6px;
   font: 11.5px var(--mono);
+  font-variant-ligatures: none;
 }
 
 [data-mode="replay"] .foot {
@@ -1504,6 +1525,7 @@ details[open] > .row .chev {
   font-variant-numeric: tabular-nums;
   color: var(--ink-2);
   white-space: nowrap;
+  font-variant-ligatures: none;
 }
 
 .dock .count b {
@@ -1614,6 +1636,7 @@ details[open] > .row .chev {
   text-overflow: ellipsis;
   transform: translateX(-50%);
   pointer-events: none;
+  font-variant-ligatures: none;
 }
 
 .dock .pill {
@@ -1624,6 +1647,7 @@ details[open] > .row .chev {
   font: 500 12px / 1 var(--mono);
   color: var(--ink-2);
   white-space: nowrap;
+  font-variant-ligatures: none;
 }
 
 .dock .pill:hover {
@@ -1689,6 +1713,7 @@ details[open] > .row .chev {
   margin: 0;
   font: 11.5px / 1.6 var(--mono);
   color: var(--ink-2);
+  font-variant-ligatures: none;
 }
 
 [data-embed] .removed {
