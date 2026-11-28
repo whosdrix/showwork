@@ -1,0 +1,67 @@
+{
+  "name": "showwork",
+  "version": "0.0.0",
+  "description": "Turn a Claude Code session into one HTML page you can actually share. Replay, diffs, stats, and secrets scrubbed before anything leaves your machine.",
+  "license": "MIT",
+  "author": "whosdrix",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whosdrix/showwork.git"
+  },
+  "homepage": "https://github.com/whosdrix/showwork#readme",
+  "bugs": "https://github.com/whosdrix/showwork/issues",
+  "keywords": [
+    "claude-code",
+    "transcript",
+    "replay",
+    "session",
+    "html",
+    "redaction",
+    "ai-agents",
+    "share"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "showwork": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-page.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "diff": "^9.0.0",
+    "gifenc": "^1.0.3",
+    "marked": "^18.3.0",
+    "picocolors": "^1.1.1",
+    "shiki": "^4.6.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^22.20.7",
+    "playwright-core": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  },
+  "peerDependencies": {
+    "playwright-core": ">=1.40"
+  }
+}
