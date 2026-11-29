@@ -1,0 +1,11 @@
+name: Idea
+description: Something showwork should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What you're trying to share or show, and what gets in the way today.
+    validations:
+      required: true

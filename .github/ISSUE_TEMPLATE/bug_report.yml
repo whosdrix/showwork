@@ -1,0 +1,34 @@
+name: Bug report
+description: A session renders wrong, something private got through, or the CLI fails
+labels: [bug]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - A step renders wrong or is missing
+        - Something private was left in the page
+        - Something harmless was redacted
+        - The CLI crashed or refused to write
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: session
+    attributes:
+      label: Session lines
+      description: The few lines of the session file that show it. Strip anything private first, or check with `showwork scan`. If a secret got through, describe its format instead of pasting it.
+      render: json
+  - type: textarea
+    id: output
+    attributes:
+      label: What you saw
+      description: CLI output, or what the page showed instead of what you expected.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: showwork version
+      placeholder: 0.1.0
