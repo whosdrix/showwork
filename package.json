@@ -1,6 +1,6 @@
 {
   "name": "showwork",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Turn a Claude Code session into one HTML page you can actually share. Replay, diffs, stats, and secrets scrubbed before anything leaves your machine.",
   "license": "MIT",
   "author": "whosdrix",
